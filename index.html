@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>দারুল উলুম মাদ্রাসা (নমুনা)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#0b3d2a; --green2:#14532d; --gold:#c9a227; --cream:#faf6ec;
+    --ink:#1f2937; --muted:#6b7280; --line:#e7dfc9; --card:#ffffff;
+    --radius:16px; --shadow:0 4px 18px rgba(11,61,42,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 1rem}
+  header{position:sticky;top:0;z-index:50;background:var(--green);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .bar{display:flex;align-items:center;gap:1rem;padding:.65rem 0}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.12rem;min-width:0}
+  .brand .mark{flex:none;width:38px;height:38px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:1.05rem}
+  .brand small{display:block;font-weight:400;font-size:.72rem;color:#cfe3d6}
+  nav{margin-left:auto;display:flex;gap:.25rem;align-items:center;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;padding:.35rem .6rem;border-radius:999px;font-size:.95rem;color:#e8f2ec}
+  nav a:hover{background:rgba(255,255,255,.12)}
+  nav a.admin{border:1px solid var(--gold);color:var(--gold);font-weight:600}
+  .hero{background:var(--green);color:#fff;text-align:center;padding:3rem 1rem 3.4rem;border-bottom:4px solid var(--gold)}
+  .badge{display:inline-block;background:rgba(201,162,39,.18);border:1px solid var(--gold);color:#f3d97b;border-radius:999px;padding:.15rem .8rem;font-size:.85rem;font-weight:600}
+  .hero h1{font-size:clamp(1.9rem,6vw,3rem);margin:.7rem 0 .3rem;line-height:1.3}
+  .hero p{margin:0 auto 1.6rem;max-width:560px;color:#d7e8dd;font-size:1.05rem}
+  .cta{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:1rem;border-radius:999px;padding:.65rem 1.5rem}
+  .btn-gold{background:var(--gold);color:#2a2003}
+  .btn-outline{background:transparent;color:#fff;border:1.5px solid #ffffff88}
+  .btn-green{background:var(--green);color:#fff}
+  section{padding:2.6rem 0 .6rem}
+  h2.sec{font-size:1.55rem;color:var(--green);margin:0 0 .4rem;text-align:center}
+  .sec-sub{text-align:center;color:var(--muted);margin:0 0 1.6rem}
+  .rule{width:64px;height:3px;background:var(--gold);border-radius:2px;margin:.5rem auto 1.4rem}
+  .about-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.6rem;max-width:820px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem;text-align:center}
+  .card .ico{width:52px;height:52px;margin:0 auto .6rem;border-radius:50%;background:#eef5ef;color:var(--green);display:grid;place-items:center;font-size:1.4rem;border:1px solid var(--line)}
+  .card h3{margin:.2rem 0;color:var(--green);font-size:1.15rem}
+  .card p{margin:0;color:var(--muted)}
+  .notice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem;box-shadow:var(--shadow)}
+  .notice h3{margin:0 0 .2rem;color:var(--green);font-size:1.08rem}
+  .notice .date{font-size:.85rem;color:var(--muted)}
+  .notice p{margin:.3rem 0 0}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.6rem;max-width:760px;margin:0 auto}
+  label{display:block;font-weight:600;margin:.9rem 0 .3rem;color:var(--green)}
+  input,select,textarea{width:100%;font-family:inherit;font-size:1rem;padding:.6rem .8rem;border:1.5px solid #d8d2bd;border-radius:10px;background:#fffdf7;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:640px){.row2{grid-template-columns:1fr}}
+  .submit{margin-top:1.3rem;width:100%}
+  .msg{display:none;margin-top:1rem;border-radius:12px;padding:1rem 1.2rem;font-weight:500}
+  .msg.ok{display:block;background:#e9f6ec;border:1px solid #9fd3ab;color:#14532d}
+  .msg.err{display:block;background:#fdecec;border:1px solid #f3b3b3;color:#7f1d1d}
+  table{width:100%;border-collapse:collapse;margin-top:1rem}
+  th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left}
+  th{background:#f3ecd9;color:var(--green)}
+  .result-head{margin-top:1.2rem;background:#eef5ef;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem}
+  .result-head b{color:var(--green)}
+  footer{margin-top:3rem;background:var(--green);color:#d7e8dd;padding:2.2rem 0 0;text-align:center}
+  footer .fname{color:#fff;font-weight:700;font-size:1.2rem}
+  footer p{margin:.3rem 0}
+  .credit{margin-top:1.6rem;background:#fff;color:#374151;padding:.7rem 1rem;font-size:.92rem}
+  .credit a{color:var(--green);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="mark">۞</span>
+      <span><span id="brandName">দারুল উলুম মাদ্রাসা</span><small>নমুনা ওয়েবসাইট</small></span>
+    </a>
+    <nav>
+      <a href="#about">পরিচিতি</a>
+      <a href="#classes">বিভাগসমূহ</a>
+      <a href="#notices">নোটিশ</a>
+      <a href="#result">ফলাফল</a>
+      <a href="#admission">ভর্তি আবেদন</a>
+      <a class="admin" href="admin/">অ্যাডমিন লগইন</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <span class="badge">নমুনা ওয়েবসাইট — ডেমো</span>
+  <h1 id="heroName">দারুল উলুম মাদ্রাসা</h1>
+  <p id="heroTagline">কুরআন ও সুন্নাহর আলোকে দ্বীনি শিক্ষা</p>
+  <div class="cta">
+    <a class="btn btn-gold" href="#admission">ভর্তি আবেদন করুন</a>
+    <a class="btn btn-outline" href="#result">ফলাফল দেখুন</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="about">
+    <h2 class="sec">মাদ্রাসা পরিচিতি</h2>
+    <div class="rule"></div>
+    <div class="about-card"><p id="aboutText" style="margin:0"></p></div>
+  </section>
+
+  <section id="classes">
+    <h2 class="sec">বিভাগসমূহ</h2>
+    <div class="rule"></div>
+    <div class="grid" id="classGrid"></div>
+  </section>
+
+  <section id="notices">
+    <h2 class="sec">নোটিশ বোর্ড</h2>
+    <div class="rule"></div>
+    <div id="noticeList" style="max-width:820px;margin:0 auto"></div>
+  </section>
+
+  <section id="result">
+    <h2 class="sec">পরীক্ষার ফলাফল</h2>
+    <div class="rule"></div>
+    <p class="sec-sub">পরীক্ষা বেছে নিয়ে ছাত্রের রোল নম্বর দিন</p>
+    <div class="panel">
+      <label for="examSelect">পরীক্ষা</label>
+      <select id="examSelect"></select>
+      <label for="rollInput">রোল নম্বর</label>
+      <input id="rollInput" type="number" min="1" inputmode="numeric" placeholder="যেমন: ১" />
+      <button class="btn btn-green submit" id="resultBtn" type="button">ফলাফল দেখুন</button>
+      <div class="msg" id="resultMsg"></div>
+      <div id="resultOut"></div>
+    </div>
+  </section>
+
+  <section id="admission">
+    <h2 class="sec">অনলাইন ভর্তি আবেদন</h2>
+    <div class="rule"></div>
+    <p class="sec-sub">ফরমটি পূরণ করে জমা দিন — মাদ্রাসা অফিস থেকে যোগাযোগ করা হবে, ইনশাআল্লাহ</p>
+    <div class="panel">
+      <form id="admissionForm" novalidate>
+        <label for="fStudent">ছাত্রের নাম *</label>
+        <input id="fStudent" required placeholder="ছাত্রের পুরো নাম" />
+        <div class="row2">
+          <div><label for="fFather">পিতার নাম *</label><input id="fFather" required /></div>
+          <div><label for="fMother">মাতার নাম *</label><input id="fMother" required /></div>
+        </div>
+        <div class="row2">
+          <div><label for="fDob">জন্ম তারিখ *</label><input id="fDob" type="date" required /></div>
+          <div><label for="fClass">কোন বিভাগে ভর্তি হতে চান *</label><select id="fClass" required></select></div>
+        </div>
+        <label for="fPhone">অভিভাবকের মোবাইল নম্বর *</label>
+        <input id="fPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" required />
+        <label for="fAddress">ঠিকানা *</label>
+        <textarea id="fAddress" rows="2" required placeholder="গ্রাম, ইউনিয়ন, উপজেলা, জেলা"></textarea>
+        <button class="btn btn-gold submit" type="submit">আবেদন জমা দিন</button>
+        <div class="msg" id="admissionMsg"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fname" id="footName">দারুল উলুম মাদ্রাসা</div>
+    <p id="footAddress"></p>
+    <p id="footPhone"></p>
+  </div>
+  <div class="credit">Made by <a href="https://baijidsarker420-bit.github.io/zorvexa-bd/">Zorvexa BD</a> · call 01609-114365</div>
+</footer>
+<script>
+"use strict";
+/* ===== Shared helpers + demo seed (identical in public site and admin) ===== */
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d];});}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function uid(){return "id"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
+function save(key,val){localStorage.setItem(key,JSON.stringify(val));}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function gradeOf(avg){if(avg>=80)return "A+";if(avg>=70)return "A";if(avg>=60)return "A-";if(avg>=50)return "B";if(avg>=40)return "C";return "F";}
+
+function seedDemo(){
+  if(localStorage.getItem("md_settings"))return;
+  var today=todayStr();
+  var lm=new Date();lm.setMonth(lm.getMonth()-1);
+  var lastMonth=lm.getFullYear()+"-"+String(lm.getMonth()+1).padStart(2,"0");
+  save("md_settings",{
+    name:"দারুল উলুম মাদ্রাসা",
+    tagline:"কুরআন ও সুন্নাহর আলোকে দ্বীনি শিক্ষা",
+    address:"মাদ্রাসা রোড (নমুনা ঠিকানা)",
+    phone:"01XXX-XXXXXX",
+    email:"",
+    about:"আলহামদুলিল্লাহ, দারুল উলুম মাদ্রাসায় নূরানী, হিফজ ও কিতাব বিভাগে যত্নসহকারে দ্বীনি শিক্ষা দেওয়া হয়। অভিজ্ঞ ওস্তাদদের তত্ত্বাবধানে ছাত্ররা কুরআন হিফজ, হাদিস, ফিকহ ও আরবি ভাষা শিক্ষা লাভ করে। এটি একটি নমুনা ওয়েবসাইট — আসল মাদ্রাসার তথ্য অ্যাডমিন প্যানেল থেকে বসানো যাবে।"
+  });
+  save("md_classes",[
+    {id:"c1",name:"নূরানী বিভাগ"},
+    {id:"c2",name:"হিফজ বিভাগ"},
+    {id:"c3",name:"কিতাব বিভাগ"}
+  ]);
+  save("md_students",[
+    {id:"s1",name:"মুহাম্মদ আব্দুল্লাহ",father:"মোঃ রফিকুল ইসলাম",classId:"c1",roll:1,phone:"01000000001",address:"নমুনা গ্রাম",dob:"2018-03-12"},
+    {id:"s2",name:"মুহাম্মদ ইব্রাহিম",father:"মোঃ শফিকুল ইসলাম",classId:"c1",roll:2,phone:"01000000002",address:"নমুনা গ্রাম",dob:"2018-07-25"},
+    {id:"s3",name:"আহমদ হাসান",father:"মোঃ নজরুল ইসলাম",classId:"c1",roll:3,phone:"01000000003",address:"নমুনা গ্রাম",dob:"2019-01-08"},
+    {id:"s4",name:"উসমান গনি",father:"মোঃ আব্দুল কাদের",classId:"c1",roll:4,phone:"01000000004",address:"নমুনা গ্রাম",dob:"2018-11-30"},
+    {id:"s5",name:"হাফেজ মুহাম্মদ ইউসুফ",father:"মোঃ আব্দুল হামিদ",classId:"c2",roll:1,phone:"01000000005",address:"নমুনা গ্রাম",dob:"2014-05-17"},
+    {id:"s6",name:"মুহাম্মদ ইসমাইল",father:"মোঃ আব্দুর রহিম",classId:"c2",roll:2,phone:"01000000006",address:"নমুনা গ্রাম",dob:"2014-09-02"},
+    {id:"s7",name:"মুহাম্মদ সোলায়মান",father:"মোঃ আব্দুল মালেক",classId:"c2",roll:3,phone:"01000000007",address:"নমুনা গ্রাম",dob:"2015-02-14"},
+    {id:"s8",name:"মুহাম্মদ দাউদ",father:"মোঃ আব্দুস সালাম",classId:"c2",roll:4,phone:"01000000008",address:"নমুনা গ্রাম",dob:"2015-06-21"},
+    {id:"s9",name:"মুহাম্মদ জাকারিয়া",father:"মোঃ আব্দুল আজিজ",classId:"c3",roll:1,phone:"01000000009",address:"নমুনা গ্রাম",dob:"2011-04-10"},
+    {id:"s10",name:"মুহাম্মদ ইয়াহইয়া",father:"মোঃ আব্দুল গফুর",classId:"c3",roll:2,phone:"01000000010",address:"নমুনা গ্রাম",dob:"2011-08-19"},
+    {id:"s11",name:"মুহাম্মদ আইয়ুব",father:"মোঃ আব্দুল হাকিম",classId:"c3",roll:3,phone:"01000000011",address:"নমুনা গ্রাম",dob:"2012-01-27"},
+    {id:"s12",name:"মুহাম্মদ শোয়াইব",father:"মোঃ আব্দুল বারী",classId:"c3",roll:4,phone:"01000000012",address:"নমুনা গ্রাম",dob:"2012-10-05"}
+  ]);
+  save("md_teachers",[
+    {id:"t1",name:"মাওলানা আব্দুল্লাহ সাহেব",subject:"হাদিস ও ফিকহ",phone:"01000000101",salary:18000},
+    {id:"t2",name:"হাফেজ মাওলানা ইব্রাহিম সাহেব",subject:"হিফজ বিভাগ",phone:"01000000102",salary:15000},
+    {id:"t3",name:"মাওলানা ইউসুফ সাহেব",subject:"আরবি ও কিতাব বিভাগ",phone:"01000000103",salary:16000},
+    {id:"t4",name:"মুফতি আব্দুর রহমান সাহেব",subject:"নূরানী বিভাগ",phone:"01000000104",salary:12000}
+  ]);
+  save("md_notices",[
+    {id:"n1",title:"নতুন শিক্ষাবর্ষে ভর্তি চলছে",body:"আলহামদুলিল্লাহ, নতুন শিক্ষাবর্ষে নূরানী, হিফজ ও কিতাব বিভাগে ভর্তি চলছে। আগ্রহী অভিভাবকগণ ওয়েবসাইট থেকে অনলাইনে ভর্তি আবেদন করতে পারবেন।",date:today},
+    {id:"n2",title:"প্রথম সাময়িক পরীক্ষার ফলাফল প্রকাশ",body:"কিতাব বিভাগের প্রথম সাময়িক পরীক্ষার ফলাফল প্রকাশ করা হয়েছে। ওয়েবসাইটের ফলাফল অংশে রোল নম্বর দিয়ে ফলাফল দেখা যাবে।",date:today},
+    {id:"n3",title:"অভিভাবক সভা",body:"আগামী শুক্রবার বাদ জুমা মাদ্রাসা প্রাঙ্গণে অভিভাবক সভা অনুষ্ঠিত হবে, ইনশাআল্লাহ। সকল অভিভাবককে উপস্থিত থাকার অনুরোধ করা হলো।",date:today}
+  ]);
+  save("md_applications",[
+    {id:"a1",appNo:"MD-2026-001",studentName:"মুহাম্মদ তালহা",father:"মোঃ আব্দুল করিম",mother:"মোছাঃ ফাতেমা বেগম",dob:"2017-05-09",classId:"c1",phone:"01000000201",address:"নমুনা গ্রাম",date:today,status:"pending"},
+    {id:"a2",appNo:"MD-2026-002",studentName:"মুহাম্মদ যুবায়ের",father:"মোঃ আব্দুল হালিম",mother:"মোছাঃ আয়েশা বেগম",dob:"2013-09-15",classId:"c2",phone:"01000000202",address:"নমুনা গ্রাম",date:today,status:"pending"}
+  ]);
+  var att={};att[today]={c1:{s1:"present",s2:"present",s3:"absent",s4:"present"},c2:{s5:"present",s6:"present",s7:"present",s8:"absent"},c3:{s9:"present",s10:"present",s11:"present",s12:"present"}};
+  save("md_attendance",att);
+  save("md_exams",[
+    {id:"e1",name:"প্রথম সাময়িক পরীক্ষা",classId:"c3",
+     subjects:["কুরআন","হাদিস","ফিকহ","আরবি","বাংলা","গণিত"],
+     marks:{
+       s9:{"কুরআন":92,"হাদিস":88,"ফিকহ":85,"আরবি":90,"বাংলা":84,"গণিত":78},
+       s10:{"কুরআন":85,"হাদিস":80,"ফিকহ":76,"আরবি":82,"বাংলা":88,"গণিত":72},
+       s11:{"কুরআন":78,"হাদিস":74,"ফিকহ":70,"আরবি":75,"বাংলা":80,"গণিত":65},
+       s12:{"কুরআন":88,"হাদিস":84,"ফিকহ":82,"আরবি":86,"বাংলা":79,"গণিত":81}
+     }}
+  ]);
+  save("md_salary_payments",[
+    {id:"p1",teacherId:"t1",month:lastMonth,amount:18000,paidDate:lastMonth+"-05"},
+    {id:"p2",teacherId:"t2",month:lastMonth,amount:15000,paidDate:lastMonth+"-05"},
+    {id:"p3",teacherId:"t3",month:lastMonth,amount:16000,paidDate:lastMonth+"-06"}
+  ]);
+}
+seedDemo();
+
+/* ===== Public site ===== */
+var settings=load("md_settings",{});
+var classes=load("md_classes",[]);
+var students=load("md_students",[]);
+var notices=load("md_notices",[]);
+var exams=load("md_exams",[]);
+
+document.title=(settings.name||"মাদ্রাসা")+" (নমুনা)";
+document.getElementById("brandName").textContent=settings.name||"";
+document.getElementById("heroName").textContent=settings.name||"";
+document.getElementById("heroTagline").textContent=settings.tagline||"";
+document.getElementById("aboutText").textContent=settings.about||"";
+document.getElementById("footName").textContent=settings.name||"";
+document.getElementById("footAddress").textContent=settings.address||"";
+document.getElementById("footPhone").textContent=settings.phone?("যোগাযোগ: "+bn(settings.phone)):"";
+
+var icons=["۞","☪","✦","❋"];
+document.getElementById("classGrid").innerHTML=classes.map(function(c,i){
+  var count=students.filter(function(s){return s.classId===c.id;}).length;
+  return '<div class="card"><div class="ico">'+icons[i%icons.length]+'</div><h3>'+esc(c.name)+'</h3><p>ছাত্র সংখ্যা: '+bn(count)+' জন</p></div>';
+}).join("")||'<p style="text-align:center;color:var(--muted)">কোনো বিভাগ নেই</p>';
+
+var sortedNotices=notices.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");});
+document.getElementById("noticeList").innerHTML=sortedNotices.map(function(n){
+  return '<div class="notice"><h3>'+esc(n.title)+'</h3><span class="date">'+bn(n.date||"")+'</span><p>'+esc(n.body)+'</p></div>';
+}).join("")||'<p style="text-align:center;color:var(--muted)">এখনো কোনো নোটিশ নেই</p>';
+
+function className(id){var c=classes.filter(function(x){return x.id===id;})[0];return c?c.name:"";}
+
+var examSelect=document.getElementById("examSelect");
+examSelect.innerHTML=exams.map(function(e){
+  return '<option value="'+esc(e.id)+'">'+esc(e.name)+' — '+esc(className(e.classId))+'</option>';
+}).join("")||'<option value="">কোনো পরীক্ষা নেই</option>';
+
+document.getElementById("resultBtn").addEventListener("click",function(){
+  var msg=document.getElementById("resultMsg");
+  var out=document.getElementById("resultOut");
+  msg.className="msg";msg.textContent="";out.innerHTML="";
+  var exam=exams.filter(function(e){return e.id===examSelect.value;})[0];
+  var roll=parseInt(document.getElementById("rollInput").value,10);
+  if(!exam||isNaN(roll)){
+    msg.className="msg err";msg.textContent="পরীক্ষা বেছে নিয়ে সঠিক রোল নম্বর দিন।";return;
+  }
+  var student=students.filter(function(s){return s.classId===exam.classId&&Number(s.roll)===roll;})[0];
+  if(!student||!exam.marks[student.id]){
+    msg.className="msg err";msg.textContent="দুঃখিত, এই রোল নম্বরের ফলাফল পাওয়া যায়নি। রোল নম্বরটি আবার যাচাই করুন।";return;
+  }
+  function totalOf(sid){return exam.subjects.reduce(function(sum,sub){return sum+(Number(exam.marks[sid]&&exam.marks[sid][sub])||0);},0);}
+  var total=totalOf(student.id);
+  var avg=exam.subjects.length?total/exam.subjects.length:0;
+  var ranked=students.filter(function(s){return s.classId===exam.classId&&exam.marks[s.id];})
+    .map(function(s){return {id:s.id,total:totalOf(s.id)};})
+    .sort(function(a,b){return b.total-a.total;});
+  var position=ranked.findIndex(function(r){return r.id===student.id;})+1;
+  var rows=exam.subjects.map(function(sub){
+    var m=Number(exam.marks[student.id][sub])||0;
+    return "<tr><td>"+esc(sub)+"</td><td>"+bn(m)+"</td><td>"+gradeOf(m)+"</td></tr>";
+  }).join("");
+  out.innerHTML=
+    '<div class="result-head"><b>'+esc(student.name)+'</b> · '+esc(className(exam.classId))+' · রোল: '+bn(student.roll)+
+    '<br>মোট নম্বর: <b>'+bn(total)+'</b> · গড়: <b>'+bn(avg.toFixed(1))+'</b> · গ্রেড: <b>'+gradeOf(avg)+'</b> · মেধাক্রম: <b>'+bn(position)+'</b></div>'+
+    '<table><thead><tr><th>বিষয়</th><th>নম্বর</th><th>গ্রেড</th></tr></thead><tbody>'+rows+'</tbody></table>';
+});
+
+var fClass=document.getElementById("fClass");
+fClass.innerHTML=classes.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>';}).join("");
+
+document.getElementById("admissionForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var msg=document.getElementById("admissionMsg");
+  var data={
+    studentName:document.getElementById("fStudent").value.trim(),
+    father:document.getElementById("fFather").value.trim(),
+    mother:document.getElementById("fMother").value.trim(),
+    dob:document.getElementById("fDob").value,
+    classId:fClass.value,
+    phone:document.getElementById("fPhone").value.trim(),
+    address:document.getElementById("fAddress").value.trim()
+  };
+  var digits=data.phone.replace(/[^0-9]/g,"");
+  if(!data.studentName||!data.father||!data.mother||!data.dob||!data.classId||!data.address||digits.length<11){
+    msg.className="msg err";
+    msg.textContent="অনুগ্রহ করে সব তথ্য ঠিকভাবে দিন। মোবাইল নম্বরটি ১১ সংখ্যার হতে হবে।";
+    return;
+  }
+  var apps=load("md_applications",[]);
+  var year=new Date().getFullYear();
+  var seq=apps.length+1;
+  var appNo="MD-"+year+"-"+String(seq).padStart(3,"0");
+  while(apps.some(function(a){return a.appNo===appNo;})){seq++;appNo="MD-"+year+"-"+String(seq).padStart(3,"0");}
+  apps.push({id:uid(),appNo:appNo,studentName:data.studentName,father:data.father,mother:data.mother,
+    dob:data.dob,classId:data.classId,phone:data.phone,address:data.address,date:todayStr(),status:"pending"});
+  save("md_applications",apps);
+  msg.className="msg ok";
+  msg.innerHTML="আলহামদুলিল্লাহ, আবেদন জমা হয়েছে। আপনার আবেদন নম্বর: <b>"+bn(appNo)+"</b>। মাদ্রাসা অফিস থেকে শীঘ্রই যোগাযোগ করা হবে, ইনশাআল্লাহ।";
+  ev.target.reset();
+});
+</script>
+<script>window.NUIM_LICENSE_ID = "madrasa-demo";</script>
+<script src="license-check.js"></script>
+</body>
+</html>
